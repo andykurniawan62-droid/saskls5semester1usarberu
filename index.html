@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAS Ganjil Kelas V - SDN Usar Beru (2026/2027)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="school-header">
+  <div class="badge-gov">PEMERINTAH KABUPATEN SUMBAWA • DINAS PENDIDIKAN DAN KEBUDAYAAN</div>
+  <h1>🏫 SD NEGERI USAR BERU</h1>
+  <p>Asesmen Sumatif Akhir Semester (SAS) Ganjil • Kelas V (Fase C) • Tahun Pelajaran 2026/2027</p>
+  <div class="teacher-info">
+    👩‍🏫 Guru Kelas V: <strong>EWAN KUSMAWATI, S.Pd.SD</strong> &nbsp;|&nbsp; NIP: <strong>198503182022212035</strong>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- HALAMAN 1: BERANDA & PILIH MAPEL -->
+  <section id="home-view" class="card">
+    <h2 style="color:var(--primary); margin-bottom:6px;">👋 Selamat Datang, Anak Hebat Kelas V!</h2>
+    <p style="margin-bottom:18px; color:#475569;">Silakan isi identitas diri terlebih dahulu, lalu pilih mata pelajaran untuk memulai ujian (Durasi: <strong>90 Menit</strong> per mata pelajaran).</p>
+
+    <div class="student-form">
+      <div class="form-group">
+        <label for="student-name">✍️ Nama Lengkap Murid *</label>
+        <input type="text" id="student-name" placeholder="Contoh: Ahmad Pratama">
+      </div>
+      <div class="form-group">
+        <label for="student-absen">🔢 Nomor Absen *</label>
+        <input type="number" id="student-absen" placeholder="Contoh: 12" min="1" max="50">
+      </div>
+      <div class="form-group">
+        <label for="student-date">📅 Hari / Tanggal Ujian</label>
+        <input type="text" id="student-date" value="Desember 2026">
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:14px; color:#1e293b;">📚 Pilih Mata Pelajaran SAS Ganjil:</h3>
+    <div class="subject-grid" id="subject-grid"></div>
+  </section>
+
+  <!-- HALAMAN 2: RUANG UJIAN & PEMBAHASAN -->
+  <section id="exam-view" class="hidden">
+    <div class="exam-topbar">
+      <div>
+        <div style="font-size:0.8rem; opacity:0.85;" id="exam-student-label">Murid: -</div>
+        <h2 style="font-size:1.25rem;" id="exam-subject-title">Mata Pelajaran</h2>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div class="timer-box safe" id="timer-display">⏱️ 90:00</div>
+        <button class="btn btn-outline" style="padding:8px 14px; font-size:0.9rem;" onclick="backToHome()">🏠 Beranda</button>
+      </div>
+    </div>
+
+    <div id="remedial-banner" class="card hidden" style="background:#fef3c7; border-color:#f59e0b;">
+      <h3 style="color:#92400e;">🛠️ MODE PERBAIKAN (REMEDIAL SOAL SALAH)</h3>
+      <p style="font-size:0.95rem; color:#78350f; margin-top:4px;">
+        Ayo perbaiki jawabanmu yang masih salah di bawah ini! Jawaban yang sudah benar tetap tersimpan. Setelah diperbaiki, klik tombol <strong>"Simpan & Nilai Perbaikan"</strong> untuk memperbarui nilai dan sertifikatmu!
+      </p>
+    </div>
+
+    <div id="questions-container"></div>
+
+    <div class="card" style="text-align:center; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;" id="exam-actions">
+      <button class="btn btn-success" id="btn-submit-exam" onclick="submitExam()">✅ Selesai & Lihat Nilai</button>
+    </div>
+
+    <!-- HASIL, PEMBAHASAN & SERTIFIKAT -->
+    <div id="result-section" class="hidden">
+      <div class="card" style="text-align:center; background:linear-gradient(135deg, #eef2ff, #fdf2f8); border-color:var(--primary);">
+        <h2 style="color:var(--primary); font-size:1.8rem;">🎉 Hasil Evaluasi Belajar</h2>
+        <p id="score-summary-text" style="font-size:1.1rem; margin:10px 0; font-weight:700;"></p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+          <button class="btn btn-warning" id="btn-remedial" onclick="startRemedial()">🔄 Perbaiki Bagian yang Salah</button>
+          <button class="btn btn-primary" onclick="downloadCertificate()">📥 Unduh Sertifikat (PNG)</button>
+          <button class="btn btn-outline" onclick="window.print()">🖨️ Cetak Sertifikat / PDF</button>
+        </div>
+      </div>
+
+      <!-- SERTIFIKAT MURID -->
+      <div class="card">
+        <h3 style="text-align:center; margin-bottom:12px; color:#78350f;">🏆 Sertifikat Hasil SAS Kelas V SDN Usar Beru</h3>
+        <div id="certificate-wrapper">
+          <div id="certificate-area">
+            <div class="cert-ribbon">PEMERINTAH KABUPATEN SUMBAWA • DINAS PENDIDIKAN & KEBUDAYAAN</div>
+            <div class="cert-title">SERTIFIKAT PENGHARGAAN</div>
+            <div class="cert-sub">SUMATIF AKHIR SEMESTER (SAS) GANJIL • TAHUN PELAJARAN 2026/2027</div>
+            <p style="font-size:1.05rem;">Diberikan dengan bangga kepada:</p>
+            <div class="cert-name" id="cert-student-name">NAMA MURID</div>
+            <p style="font-size:1rem; font-weight:700;" id="cert-student-meta">Kelas V (Lima) • No. Absen: - • SDN Usar Beru</p>
+            <p style="margin-top:12px; font-size:1rem;">Telah menyelesaikan Asesmen Sumatif Akhir Semester Ganjil pada mata pelajaran:</p>
+            <h2 style="color:#4f46e5; font-size:1.5rem; margin-top:4px;" id="cert-subject-name">MATA PELAJARAN</h2>
+
+            <div class="cert-score-badge">
+              <div style="font-size:0.85rem; opacity:0.9;">NILAI AKHIR</div>
+              <div style="font-family:'Fredoka',sans-serif; font-size:2.4rem;" id="cert-final-score">100</div>
+              <div style="font-size:0.9rem; font-weight:800;" id="cert-predicate">PREDIKAT: SANGAT BAIK</div>
+            </div>
+
+            <div class="cert-footer">
+              <div>
+                <div>Mengetahui,</div>
+                <div>Kepala SDN Usar Beru</div>
+                <div class="cert-sign-line">BAIQ ALIMAH, S.Pd</div>
+                <div style="font-size:0.8rem;">NIP. 19820714 201406 2 004</div>
+              </div>
+              <div>
+                <div id="cert-date-text">Usar Beru, Desember 2026</div>
+                <div>Guru Kelas V</div>
+                <div class="cert-sign-line">EWAN KUSMAWATI, S.Pd.SD</div>
+                <div style="font-size:0.8rem;">NIP. 19850318 202221 2 035</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
